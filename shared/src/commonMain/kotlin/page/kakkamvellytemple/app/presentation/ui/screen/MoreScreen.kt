@@ -84,11 +84,6 @@ private fun MoreMenu(
 
         HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
-        // APK Download (#11)
-        MenuCard("📱", if (isEn) "Download App (APK)" else "ആപ്പ് ഡൗൺലോഡ്",
-            if (isEn) "Get latest APK from GitHub" else "GitHub-ൽ നിന്ന് APK ഡൗൺലോഡ് ചെയ്യൂ") {
-            onOpenUrl(StaticData.APK_DOWNLOAD_URL)
-        }
 
         // Website
         MenuCard("🌐", if (isEn) "Temple Website" else "ക്ഷേത്ര വെബ്സൈറ്റ്",
