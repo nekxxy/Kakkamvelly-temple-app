@@ -7,7 +7,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import page.kakkamvellytemple.app.presentation.ui.KVTApp
-import page.kakkamvellytemple.app.update.AppUpdater
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,9 +17,7 @@ class MainActivity : ComponentActivity() {
                 onOpenMaps  = { url -> openUri(url) },
                 onCall      = { phone -> openUri("tel:$phone") },
                 onWhatsApp  = { number -> openUri("https://wa.me/$number") },
-                onOpenUrl   = { url -> openUri(url) },
-                // Silent background download + one-tap install
-                onUpdate    = { AppUpdater.downloadAndInstall(this) }
+                onOpenUrl   = { url -> openUri(url) }
             )
         }
     }

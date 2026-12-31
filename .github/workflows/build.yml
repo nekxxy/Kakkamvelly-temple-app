@@ -21,10 +21,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Gradle 8.9
+      - name: Setup Gradle 8.13
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.13'
 
       - name: Cache Konan
         uses: actions/cache@v4
@@ -70,7 +70,7 @@ jobs:
             | `kakkamvelly-temple.apk` | Install on Android |
             | `kakkamvelly-temple.aab` | Google Play Store |
 
-            **⚠️ First-time install:** If you have an older APK installed, uninstall it first (one-time only — future updates will work automatically).
+            **⚠️ First-time install:** If you have an older APK installed, uninstall it first.
           files: |
             kakkamvelly-temple.apk
             kakkamvelly-temple.aab

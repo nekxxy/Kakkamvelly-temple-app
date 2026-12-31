@@ -20,11 +20,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import kotlinx.coroutines.launch
-import page.kakkamvellytemple.app.presentation.ui.component.UpdateBanner
 import page.kakkamvellytemple.app.presentation.ui.screen.*
 import page.kakkamvellytemple.app.presentation.ui.theme.*
 import page.kakkamvellytemple.app.presentation.viewmodel.*
-import page.kakkamvellytemple.app.util.UpdateChecker
 
 sealed class NavTab(val route: String, val icon: ImageVector, val labelMl: String, val labelEn: String) {
     object Home     : NavTab("home",     Icons.Default.Home,         "മുഖ്യ",    "Home")
@@ -42,20 +40,13 @@ fun KVTApp(
     onOpenMaps: (String) -> Unit = {},
     onCall: (String) -> Unit = {},
     onWhatsApp: (String) -> Unit = {},
-    onOpenUrl: (String) -> Unit = {},
-    onUpdate: () -> Unit = {}
+    onOpenUrl: (String) -> Unit = {}
 ) {
     KakkamvellyTempleTheme {
         var isEn by remember { mutableStateOf(false) }
         val homeVM    = remember { HomeViewModel() }
         val timingsVM = remember { TimingsViewModel() }
 
-        var updateInfo by remember { mutableStateOf<page.kakkamvellytemple.app.util.UpdateInfo?>(null) }
-        var updateDismissed by remember { mutableStateOf(false) }
-        LaunchedEffect(Unit) {
-            kotlinx.coroutines.delay(3000)
-            try { updateInfo = UpdateChecker.check() } catch (_: Exception) {}
-        }
         DisposableEffect(Unit) { onDispose { homeVM.dispose(); timingsVM.dispose() } }
         val homeState by homeVM.state.collectAsState()
 
@@ -67,14 +58,6 @@ fun KVTApp(
             topBar = {
                 Column {
                     KVTTopBar(isEn = isEn, onToggleLang = { isEn = !isEn })
-                    val upd = updateInfo
-                    if (upd != null && upd.available && !updateDismissed) {
-                        UpdateBanner(
-                            version   = upd.latestVersion,
-                            onUpdate  = { onUpdate(); updateDismissed = true },
-                            onDismiss = { updateDismissed = true }
-                        )
-                    }
                     GlobalStatusBar(homeState.darshanStatus, homeState.annadhanam, homeState.istTimeStr, isEn)
                 }
             },
